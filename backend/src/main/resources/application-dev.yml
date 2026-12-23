@@ -1,0 +1,28 @@
+# 开发环境：连接 docker/docker-compose.yml 启动的本地基础设施
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:13306/yszx?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: yszx_dev_root
+    hikari:
+      maximum-pool-size: 10
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 16379
+      password: yszx_dev_redis
+      database: 0
+      timeout: 3s
+
+app:
+  default-password: ${APP_DEFAULT_PASSWORD:yszx@123456}
+  minio:
+    endpoint: http://127.0.0.1:9000
+    access-key: yszxadmin
+    secret-key: yszx_dev_minio
+    bucket: yszx
+
+logging:
+  level:
+    com.yunshu.zhixue: debug

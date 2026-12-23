@@ -1,0 +1,42 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: yszx-backend
+  profiles:
+    active: dev
+  jackson:
+    time-zone: Asia/Shanghai
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 10MB
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+      logic-delete-field: deleteFlag
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  mapper-locations: classpath*:mapper/**/*.xml
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+app:
+  # 部署期配置的默认密码（用于重置密码 / 内置管理员初始化），明文不入库
+  default-password: ${APP_DEFAULT_PASSWORD:}
+  # 双端 JWT：两套独立密钥，令牌互不通用（02 D7/D12）；生产环境必须通过环境变量覆盖密钥
+  jwt:
+    admin-secret: ${ADMIN_JWT_SECRET:yszx-admin-dev-jwt-secret-key-change-me-0123456789abcdef}
+    portal-secret: ${PORTAL_JWT_SECRET:yszx-portal-dev-jwt-secret-key-change-me-0123456789abcdef}
+    access-ttl: 2h
+    refresh-ttl: 14d
